@@ -183,6 +183,35 @@ h1 .en{
   background:var(--white-tint);border:1px solid var(--petrol-line);border-radius:20px;
   box-shadow:var(--shadow-md);overflow:hidden;
 }
+.hero-side{display:flex;flex-direction:column;gap:clamp(24px,3.2vw,38px)}
+.xmas-card{
+  position:relative;width:min(232px,66%);margin:8px auto 0;
+  background:#fff;padding:11px 11px 26px;border-radius:13px;
+  box-shadow:var(--shadow-md),0 30px 70px -30px rgba(217,154,60,.45);
+  transform:rotate(-3deg);
+  animation:xmas-float 7s var(--ease) infinite alternate;
+}
+.xmas-card img{display:block;width:100%;height:auto;border-radius:6px;background:#0b0b0b}
+.xmas-card figcaption{
+  margin-top:9px;text-align:center;font-family:var(--serif);font-style:italic;
+  font-size:.72rem;letter-spacing:.14em;color:var(--amber);
+}
+.xmas-card .tape{
+  position:absolute;top:-12px;left:50%;width:92px;height:26px;
+  transform:translateX(-50%) rotate(4deg);border-radius:3px;
+  background:rgba(245,233,210,.62);border:1px solid rgba(143,99,28,.16);
+  box-shadow:0 2px 6px rgba(9,63,67,.10);
+}
+@keyframes xmas-float{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(-3deg) translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.xmas-card{animation:none}}
+@media (min-width:1024px){
+  .xmas-card{position:absolute;top:188px;right:10px;width:180px;margin:0}
+  .board .board-foot{padding-right:220px}
+  .board-row .go{display:none}
+}
+@media (min-width:1024px) and (max-width:1150px){
+  .xmas-card{width:150px;right:8px}
+}
 .board-top{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:16px 22px;background:var(--petrol);color:var(--amber-wash);
@@ -603,6 +632,7 @@ header.nav .links a{padding:8px 13px}
         </div>
       </div>
 
+      <div class="hero-side">
       <aside class="board" aria-label="三维导航坐标">
         <div class="board-top">
           <div>
@@ -630,6 +660,13 @@ header.nav .links a{padding:8px 13px}
           提示：三条线互相交叉——先按 <b>岗位</b> 定位职责，再按 <b>项目流程</b> 对齐工作，最后用 <b>培训</b> 补齐上手材料。
         </div>
       </aside>
+
+      <figure class="xmas-card" aria-label="圣诞手绘贺卡">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="xmas2026.webp" alt="手绘圣诞树，Merry Christmas">
+        <figcaption>Dec. 2026</figcaption>
+      </figure>
+      </div>
     </div>
   </section>
 
@@ -1183,7 +1220,7 @@ header.nav .links a{padding:8px 13px}
     window.addEventListener('resize', catchUp);
     catchUp();
     /* hero stagger */
-    document.querySelectorAll('.hero .hero-eyebrow, .hero h1, .hero-lead, .hero-actions, .hero-stats, .board').forEach(function(el, i){
+    document.querySelectorAll('.hero .hero-eyebrow, .hero h1, .hero-lead, .hero-actions, .hero-stats, .board, .xmas-card').forEach(function(el, i){
       el.classList.add('rv');
       el.style.transitionDelay = (i * 90) + 'ms';
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('in'); }); });
